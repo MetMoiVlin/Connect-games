@@ -2,6 +2,8 @@
 
 This guide is for a person using a fresh computer, even without this chat or an AI. The GitHub repository is https://github.com/MetMoiVlin/Connect-games; the public site is https://connect-words-game.connect-words-game.workers.dev/. The repository contains the independent Cloudflare version. It is separate from any earlier ChatGPT-hosted site.
 
+For the owner's design preferences and preferred review process, read [WORKING-STYLE.md](WORKING-STYLE.md).
+
 The repository currently has `public/`, `routes/`, `worker.mjs`, `firebase-identity.mjs` and `wrangler.jsonc` at its root. On the original computer, these files are in `Desktop/Connect Words/standalone/`. Run the commands below **from the directory containing `wrangler.jsonc`**. After downloading the GitHub ZIP, extract it before opening a terminal there. Do not assume the original computer or its installed software is available.
 
 ## What runs where
