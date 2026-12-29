@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+build-preview/
+standalone/build-preview/
+dist/
+.next/
+server-build/
+*.sql
+*.sqlite
+*.sqlite3
+*.log

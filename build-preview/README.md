@@ -1,1 +1,0 @@
-This folder contains the built output assets for the worker "connect-words-game" generated at 2026-12-10T02:42:24.077Z.
