@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171715">
+<meta name="description" content="Play an English word chain against the computer or a friend.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=theme2">
+<link rel="stylesheet" href="./dungeon.css?v=5">
+<link rel="icon" href="./icon.svg">
+<title>Word Chain | Connect Words</title>
+<body class="game-theme word-chain-page">
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true">cw</span> Connect Words</div><a href="./editor.html">Dictionary</a><button type="button" id="install" class="quiet" hidden>Install app</button></header>
+<nav class="game-nav" aria-label="Games"><a href="./">Home</a><a href="./game.html" aria-current="page">Word Chain</a><a href="./ladder.html">Ladder of Words</a></nav>
+<section class="hero"><h1>Word<br><em>Chain.</em></h1><p>Start your word with the last letter of the previous word. Each word can only be played once.</p></section>
+<section class="game" aria-label="Word chain game">
+<div class="controls"><label for="mode">Game mode</label><select id="mode"><option value="solo">Vs. computer</option><option value="local">Two players</option></select><label for="level">Computer maximum level</label><select id="level"><option value="all">All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><button type="button" id="sound-toggle" class="quiet" aria-pressed="true">Sound on</button><button type="button" id="reset" class="quiet">New game</button></div>
+<div class="filters"><details><summary>Topics <span id="topic-summary">All topics</span></summary><p>Choose any topics. Leave all unchecked for all words.</p><div id="topics" class="choices"><label><input type="checkbox" value="capitals"> Capital cities</label></div></details><fieldset><legend>Word types</legend><p>Choose any types. Leave all unchecked for all word types.</p><div id="types" class="choices"><label><input type="checkbox" value="noun"> Nouns</label><label><input type="checkbox" value="verb"> Verbs</label><label><input type="checkbox" value="adjective"> Adjectives</label></div></fieldset><p class="filter-note">Changing a selection starts a new game. Capital cities count as nouns and have no CEFR level.</p></div>
+<div class="board"><div class="board-head"><span id="turn">Your turn</span><span id="score">0 moves</span></div>
+<div class="prompt"><span id="letter" aria-hidden="true">✦</span><div><span id="opening">Choose any word to start</span><span id="next-letter" hidden>Start with <strong id="required"></strong></span><small id="last-line" hidden>Last word: <b id="last"></b></small></div></div>
+</div>
+<div class="history"><h2>Word chain</h2><div class="shaft" id="shaft"><div class="wall-shade" aria-hidden="true"></div><div class="atmosphere" aria-hidden="true"><div class="wall-details"><span class="crack"></span><span class="crystal"></span><span class="bracket"></span></div><span class="dust" style="left:40%;top:65%"></span><span class="dust" style="left:31%;top:70%;animation-delay:-3s"></span><span class="dust" style="left:69%;top:50%;animation-delay:-6s"></span><span class="dust" style="left:76%;top:80%;animation-delay:-1s"></span></div><div class="depth" id="depth">Depth: 0 m</div><div class="shaft-scroll" id="shaft-scroll" tabindex="0" aria-label="Scroll through the word chain"><ol id="chain" aria-label="Words in order"></ol></div><div class="victory-scene" id="victory" hidden><div class="victory-title" role="status">You made it!<small>The treasure is yours.</small></div><div class="victory-art" aria-hidden="true"><div class="victory-rope"></div><div class="victory-adventurer"><span></span></div><div class="victory-chest"><i></i></div><div class="victory-spark s1"></div><div class="victory-spark s2"></div><div class="victory-floor"></div></div><button type="button" id="victory-close" class="quiet">View your chain</button></div></div><p class="chain-legend"><span>Silver: you / Player 1</span><span>Blue: computer / Player 2</span></p></div>
+<form id="form"><label class="sr" for="word">Your word</label><input id="word" required maxlength="48" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type a word"><button id="play">Play word</button></form>
+<p id="message" role="status"></p>
+</section>
+<footer><p>General levels use the CEFR-J Wordlist Version 1.6, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved 6 December 2026 from <a href="https://cefr-j.org/download_eng">CEFR-J</a>. Topic levels and meanings are from <a href="https://englishcue.app/datasets/english-vocabulary-by-topic">EnglishCue</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Capital data from <a href="https://github.com/mledoze/countries">Countries</a>, ODbL.</p></footer>
+</main>
+<script type="module" src="./game.js?v=bot-level1"></script>
+</body></html>
+

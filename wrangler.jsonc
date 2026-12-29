@@ -1,0 +1,14 @@
+{
+  "name": "connect-words-game",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "connect-words-library",
+    "database_id": "11498faf-c79a-428c-9247-9020ce314d60"
+  }],
+  "vars": { "FIREBASE_PROJECT_ID": "connect-words-b2019" }
+}

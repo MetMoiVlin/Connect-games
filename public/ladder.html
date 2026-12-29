@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171715">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=theme2">
+<link rel="stylesheet" href="./dungeon.css?v=2">
+<link rel="icon" href="./icon.svg">
+<title>Ladder of Words | Connect Words</title>
+<body class="game-theme">
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true">cw</span> Connect Words</div><a href="./editor.html">Dictionary</a></header>
+<nav class="game-nav" aria-label="Games"><a href="./">Home</a><a href="./game.html">Word Chain</a><a href="./ladder.html" aria-current="page">Ladder of Words</a></nav>
+<section class="hero"><h1>Ladder<br><em>of Words.</em></h1><p>Reach the target by changing exactly one letter at a time. Every step must be a word of the same length.</p></section>
+<section class="game" aria-label="Ladder of Words game">
+<div class="controls">
+<label for="puzzle">Puzzle</label><select id="puzzle" disabled><option>Loading…</option></select>
+<button type="button" id="reset" class="quiet" disabled>Restart</button>
+</div>
+<div class="controls" role="group" aria-label="Generate a puzzle">
+<label for="length">Word length</label><select id="length" disabled><option value="3">3 letters</option><option value="4" selected>4 letters</option><option value="5">5 letters</option></select>
+<label for="difficulty">Difficulty</label><select id="difficulty" disabled><option value="3">Easy · 3 moves</option><option value="4">Medium · 4 moves</option><option value="5">Hard · 5 moves</option></select>
+<button type="button" id="generate" class="quiet" disabled>New Puzzle</button>
+</div>
+<details class="ladder-custom">
+<summary>Custom Puzzle</summary>
+<form id="custom-form">
+<label for="custom-start">Starting word</label>
+<input id="custom-start" required maxlength="48" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>
+<label for="custom-target">Target word</label>
+<input id="custom-target" required maxlength="48" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>
+<button type="submit" id="custom-check" class="quiet" disabled>Check and play</button>
+<p id="custom-status" role="status"></p>
+</form>
+</details>
+<div class="board">
+<div class="board-head"><h2>Your ladder</h2><span id="moves">0 moves</span></div>
+<div class="word-ladder">
+<div class="ladder-rung ladder-goal"><strong id="target" class="ladder-tiles">…</strong><span id="target-label" class="ladder-label">Target</span></div>
+<div class="ladder-scroll" id="ladder-scroll"><ol id="steps" class="ladder-steps" aria-label="Played words, newest first" reversed></ol></div>
+</div>
+<form id="form">
+<label class="sr" for="word">Next word</label>
+<input id="word" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the next word" disabled>
+<button id="play" disabled>Play word</button>
+</form>
+<div class="ladder-help">
+<button type="button" id="undo" class="quiet" disabled>Undo</button>
+<button type="button" id="hint" class="quiet" disabled>Hint</button>
+<button type="button" id="give-up" class="quiet" disabled>Give Up</button>
+</div>
+<p id="message" role="status">Loading dictionary…</p>
+</div>
+</section>
+</main>
+<script type="module" src="./ladder.js?v=6"></script>
+</body></html>

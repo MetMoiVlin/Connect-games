@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171715">
+<link rel="stylesheet" href="./style.css?v=3">
+<title>Dictionary - Connect Words</title>
+<body><main class="dictionary-page">
+<header><div class="brand"><span class="mark" aria-hidden="true">cw</span> Dictionary</div></header>
+<nav class="game-nav" aria-label="Games"><a href="./game.html">Word Chain</a><a href="./ladder.html">Ladder of Words</a></nav>
+<section class="dictionary-intro">
+<h1>Word dictionary</h1>
+<p>Browse the words in your game. Select a word to change whether players or the computer may use it, or edit its topic and level.</p>
+<p>Changes require an internet connection. Your most recently downloaded library is available offline.</p>
+<p id="access-status" role="status">Checking editing access…</p>
+<form id="firebase-sign-in"><label for="firebase-email">Editor email</label><input id="firebase-email" type="email" required><button type="submit">Email me a sign-in link</button></form><button type="button" id="firebase-sign-out" hidden>Sign out</button><p id="firebase-status" role="status"></p>
+</section>
+<div class="dictionary-layout">
+<section class="dictionary-list" aria-label="Dictionary words">
+<div class="dictionary-toolbar">
+<label for="search">Search words</label>
+<input id="search" type="search" autocomplete="off" placeholder="Type a word">
+<button type="button" id="new-word" class="quiet" hidden>Add a word</button>
+</div>
+<div class="dictionary-filters">
+<label for="filter-topic">Topic</label><select id="filter-topic"><option value="">All topics</option><option value="none">No topic</option><option value="capitals">Capital cities</option></select>
+<label for="filter-level">Level</label><select id="filter-level"><option value="">All levels</option><option value="unknown">Unknown</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+</div>
+<p class="filter-help">When both filters are set, they match the same entry. Removed words remain visible so they can be restored.</p>
+<p id="count" role="status">Loading dictionary…</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Word</th><th scope="col">Level</th><th scope="col">Topics</th><th scope="col">Player</th><th scope="col">Computer</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="pagination"><button type="button" id="previous" class="quiet">Previous</button><span id="page"></span><button type="button" id="next" class="quiet">Next</button></div>
+</section>
+<section class="editor" aria-label="Edit word">
+<form id="editor-form" hidden>
+<h2>Edit a word</h2>
+<label for="edit-word">Word</label><input id="edit-word" required minlength="2" maxlength="48">
+<label class="check"><input type="checkbox" id="edit-allowed" checked> Allow players to use this word</label>
+<label for="edit-bot">Computer use</label>
+<select id="edit-bot"><option value="default">Use existing word and topic settings</option><option value="allow">Allow this word</option><option value="block">Do not use this word</option></select>
+<label for="edit-record">Topic and word type</label><select id="edit-record"></select>
+<p class="editor-help">Choose an existing entry to edit it, or add another topic or type. Existing entries stay in their topics.</p>
+<label for="edit-topic">Topic</label><input id="edit-topic" list="topic-options" maxlength="80" placeholder="General vocabulary"><datalist id="topic-options"></datalist>
+<details class="additional-topics"><summary>Add to more topics</summary><p>Additional topics use the level and word type below. Existing entries keep their details.</p><div id="additional-topics" class="choices"></div></details>
+<label for="edit-part">Word type</label><select id="edit-part"><option value="">Unclassified</option><option value="noun">Noun</option><option value="verb">Verb</option><option value="adjective">Adjective</option></select>
+<label for="edit-level">CEFR level for this entry</label><select id="edit-level"><option value="">Unknown</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+<label for="edit-meaning">Meaning</label><input id="edit-meaning" maxlength="500" placeholder="Optional">
+<div class="editor-actions"><button type="submit">Save changes</button><button type="button" id="remove-word" class="quiet" disabled>Remove from game</button></div><p id="editor-status" role="status"></p>
+</form><section id="editor-management" hidden><h2>Editor accounts</h2><p>Approved editors can change the dictionary. Only the main editor can manage accounts. Each editor signs in using a link sent to their approved email.</p><form id="editor-accounts-form"><label for="editor-email">Editor email</label><input id="editor-email" type="email" maxlength="254" required><button type="submit">Add editor</button></form><ul id="editor-accounts"></ul><p id="editor-accounts-status" role="status"></p></section></section>
+</div></main><script type="module" src="./editor.js"></script></body></html>
